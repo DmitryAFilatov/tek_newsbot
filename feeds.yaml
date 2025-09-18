@@ -1,0 +1,9 @@
+feeds:
+  - https://www.iea.org/feeds/news.rss
+  - https://www.opec.org/opec_web/en/press_room/press_releases.rss
+  - https://www.eia.gov/rss/todayinenergy.xml
+keywords:
+  must_any:
+    - [oil, crude, OPEC, refinery, upstream, downstream]
+    - [газ, LNG, трубопровод, Роснефть, Новатэк, санкции]
+    - [электроэнергетика, ВИЭ, тарифы, генерация, атом]

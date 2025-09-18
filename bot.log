@@ -1,0 +1,607 @@
+2025-09-16 17:45:21.303 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001DCFB364F40>
+    │       └ <function run at 0x000001DCF8C97F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001DCFCEB51C0>
+           │      └ <function Runner.run at 0x000001DCFAA14720>
+           └ <asyncio.runners.Runner object at 0x000001DCF8C8BB00>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001DCFAA122A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001DCF8C8BB00>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001DCFAADE160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001DCFAA14040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001DCFA955D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001DCFDF4A380>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001DCFDF4A380>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001DCFDF4A380>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001DCFDF4A380>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=4a51dce7caea448692e9670e4cfffea2 name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=4a51dce7caea448692e9670e4cfffea2 name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=4a51dce7caea448692e9670e4cfffea2 name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x000001DCFCD5A0C0>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 17, in summarize_for_channel
+    resp = client.responses.create(model="gpt-4o-mini", input=prompt, temperature=0.2, max_output_tokens=500)
+           │      │         │                                 └ "Ты редактор новостного канала по ТЭК. Кратко (4–6 предложений), факты/цифры/последствия. Верни JSON: {title_ru, summary_ru, ...
+           │      │         └ <function Responses.create at 0x000001DCFE7BFEC0>
+           │      └ <openai.resources.responses.responses.Responses object at 0x000001DCFE741880>
+           └ <openai.OpenAI object at 0x000001DCF8986D50>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\resources\responses\responses.py", line 828, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x000001DCF8986D50>>
+           └ <openai.resources.responses.responses.Responses object at 0x000001DCFE741880>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, openai...
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/responses', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_GIVEN, ...
+           │    │          │    │       └ <class 'openai.types.responses.response.Response'>
+           │    │          │    └ <function SyncAPIClient.request at 0x000001DCFCD37060>
+           │    │          └ <openai.OpenAI object at 0x000001DCF8986D50>
+           │    └ ~ResponseT
+           └ <function cast at 0x000001DCFA9E39C0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+          │    └ <function BaseClient._make_status_error_from_response at 0x000001DCFCD35800>
+          └ <openai.OpenAI object at 0x000001DCF8986D50>
+
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2025-09-16 17:50:26.656 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001A549E01580>
+    │       └ <function run at 0x000001A5478E7F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001A54BA350E0>
+           │      └ <function Runner.run at 0x000001A549608720>
+           └ <asyncio.runners.Runner object at 0x000001A5478DBC20>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001A5496022A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001A5478DBC20>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001A5496BE160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001A549608040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001A549545D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001A54BAFD7B0>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001A54BAFD7B0>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001A54BAFD7B0>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001A54BAFD7B0>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=19d93a1255474e5da81a9268c13ef305 name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=19d93a1255474e5da81a9268c13ef305 name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=19d93a1255474e5da81a9268c13ef305 name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x000001A54B8D9F80>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 17, in summarize_for_channel
+    resp = client.responses.create(model="gpt-4o-mini", input=prompt, temperature=0.2, max_output_tokens=500)
+           │      │         │                                 └ "Ты редактор новостного канала по ТЭК. Кратко (4–6 предложений), факты/цифры/последствия. Верни JSON: {title_ru, summary_ru, ...
+           │      │         └ <function Responses.create at 0x000001A54D33FC40>
+           │      └ <openai.resources.responses.responses.Responses object at 0x000001A54BB39CD0>
+           └ <openai.OpenAI object at 0x000001A54B019A90>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\resources\responses\responses.py", line 828, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x000001A54B019A90>>
+           └ <openai.resources.responses.responses.Responses object at 0x000001A54BB39CD0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, openai...
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/responses', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_GIVEN, ...
+           │    │          │    │       └ <class 'openai.types.responses.response.Response'>
+           │    │          │    └ <function SyncAPIClient.request at 0x000001A54B8B6F20>
+           │    │          └ <openai.OpenAI object at 0x000001A54B019A90>
+           │    └ ~ResponseT
+           └ <function cast at 0x000001A5495D39C0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+          │    └ <function BaseClient._make_status_error_from_response at 0x000001A54B8B56C0>
+          └ <openai.OpenAI object at 0x000001A54B019A90>
+
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2025-09-16 17:57:24.091 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x000001ED8EAB1580>
+    │       └ <function run at 0x000001ED8C587F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x000001ED906E50E0>
+           │      └ <function Runner.run at 0x000001ED8E2A8720>
+           └ <asyncio.runners.Runner object at 0x000001ED8E978C50>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000001ED8E2A22A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000001ED8E978C50>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000001ED8E35E160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000001ED8E2A8040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000001ED8E1E5D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ED9079F280>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ED9079F280>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ED9079F280>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x000001ED9079F280>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=3c1703abbb0043958c28e4709707814f name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=3c1703abbb0043958c28e4709707814f name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=3c1703abbb0043958c28e4709707814f name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x000001ED9058DF80>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 17, in summarize_for_channel
+    resp = client.responses.create(model="gpt-4o-mini", input=prompt, temperature=0.2, max_output_tokens=500)
+           │      │         │                                 └ "Ты редактор новостного канала по ТЭК. Кратко (4–6 предложений), факты/цифры/последствия. Верни JSON: {title_ru, summary_ru, ...
+           │      │         └ <function Responses.create at 0x000001ED91FEFC40>
+           │      └ <openai.resources.responses.responses.Responses object at 0x000001ED907EA6F0>
+           └ <openai.OpenAI object at 0x000001ED8FCBB260>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\resources\responses\responses.py", line 828, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x000001ED8FCBB260>>
+           └ <openai.resources.responses.responses.Responses object at 0x000001ED907EA6F0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, openai...
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/responses', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_GIVEN, ...
+           │    │          │    │       └ <class 'openai.types.responses.response.Response'>
+           │    │          │    └ <function SyncAPIClient.request at 0x000001ED9056AF20>
+           │    │          └ <openai.OpenAI object at 0x000001ED8FCBB260>
+           │    └ ~ResponseT
+           └ <function cast at 0x000001ED8E2739C0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+          │    └ <function BaseClient._make_status_error_from_response at 0x000001ED905696C0>
+          └ <openai.OpenAI object at 0x000001ED8FCBB260>
+
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2025-09-16 17:58:10.791 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x00000295C16C1580>
+    │       └ <function run at 0x00000295BF107F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x00000295C32F90E0>
+           │      └ <function Runner.run at 0x00000295C0E58720>
+           └ <asyncio.runners.Runner object at 0x00000295C26DA120>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x00000295C0E522A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x00000295C26DA120>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x00000295C0F1E160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x00000295C0E58040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x00000295C0D95D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000295C33A93F0>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000295C33A93F0>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000295C33A93F0>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000295C33A93F0>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=f060e2dbaf5f47d08168b950496abdc3 name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=f060e2dbaf5f47d08168b950496abdc3 name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=f060e2dbaf5f47d08168b950496abdc3 name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x00000295C319DF80>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 17, in summarize_for_channel
+    resp = client.responses.create(model="gpt-4o-mini", input=prompt, temperature=0.2, max_output_tokens=500)
+           │      │         │                                 └ "Ты редактор новостного канала по ТЭК. Кратко (4–6 предложений), факты/цифры/последствия. Верни JSON: {title_ru, summary_ru, ...
+           │      │         └ <function Responses.create at 0x00000295C4BFFC40>
+           │      └ <openai.resources.responses.responses.Responses object at 0x00000295C306E4B0>
+           └ <openai.OpenAI object at 0x00000295C306DA90>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\resources\responses\responses.py", line 828, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x00000295C306DA90>>
+           └ <openai.resources.responses.responses.Responses object at 0x00000295C306E4B0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, openai...
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/responses', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_GIVEN, ...
+           │    │          │    │       └ <class 'openai.types.responses.response.Response'>
+           │    │          │    └ <function SyncAPIClient.request at 0x00000295C317AF20>
+           │    │          └ <openai.OpenAI object at 0x00000295C306DA90>
+           │    └ ~ResponseT
+           └ <function cast at 0x00000295C0E239C0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+          │    └ <function BaseClient._make_status_error_from_response at 0x00000295C31796C0>
+          └ <openai.OpenAI object at 0x00000295C306DA90>
+
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2025-09-16 18:09:58.954 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x0000026C75281580>
+    │       └ <function run at 0x0000026C72D37F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x0000026C76EB90E0>
+           │      └ <function Runner.run at 0x0000026C74A58720>
+           └ <asyncio.runners.Runner object at 0x0000026C72D2BC20>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x0000026C74A522A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x0000026C72D2BC20>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x0000026C74B0E160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x0000026C74A58040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000026C74995D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000026C76F6F490>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000026C76F6F490>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000026C76F6F490>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000026C76F6F490>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=898320d3c5104319ae8b8b32e339924f name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=898320d3c5104319ae8b8b32e339924f name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=898320d3c5104319ae8b8b32e339924f name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x0000026C76D5DF80>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 13, in summarize_for_channel
+    resp = client.responses.create(
+           │      │         └ <function Responses.create at 0x0000026C787BFC40>
+           │      └ <openai.resources.responses.responses.Responses object at 0x0000026C76EB5970>
+           └ <openai.OpenAI object at 0x0000026C75FE1910>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\resources\responses\responses.py", line 828, in create
+    return self._post(
+           │    └ <bound method SyncAPIClient.post of <openai.OpenAI object at 0x0000026C75FE1910>>
+           └ <openai.resources.responses.responses.Responses object at 0x0000026C76EB5970>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1259, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+           │    │          │    │       │        │            │                  └ openai.Stream[typing.Annotated[typing.Union[openai.types.responses.response_audio_delta_event.ResponseAudioDeltaEvent, openai...
+           │    │          │    │       │        │            └ False
+           │    │          │    │       │        └ FinalRequestOptions(method='post', url='/responses', params={}, headers=NOT_GIVEN, max_retries=NOT_GIVEN, timeout=NOT_GIVEN, ...
+           │    │          │    │       └ <class 'openai.types.responses.response.Response'>
+           │    │          │    └ <function SyncAPIClient.request at 0x0000026C76D3AF20>
+           │    │          └ <openai.OpenAI object at 0x0000026C75FE1910>
+           │    └ ~ResponseT
+           └ <function cast at 0x0000026C74A239C0>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\openai\_base_client.py", line 1047, in request
+    raise self._make_status_error_from_response(err.response) from None
+          │    └ <function BaseClient._make_status_error_from_response at 0x0000026C76D396C0>
+          └ <openai.OpenAI object at 0x0000026C75FE1910>
+
+openai.AuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided: sk-proj-********************************************************************************************************************************************************qiIA. You can find your API key at https://platform.openai.com/account/api-keys.', 'type': 'invalid_request_error', 'param': None, 'code': 'invalid_api_key'}}
+2025-09-17 09:13:16.668 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Expecting value: line 1 column 1 (char 0)
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x0000028272C51580>
+    │       └ <function run at 0x0000028270737F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x00000282748390E0>
+           │      └ <function Runner.run at 0x0000028272458720>
+           └ <asyncio.runners.Runner object at 0x000002827072BCE0>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x00000282724522A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000002827072BCE0>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x000002827250E160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x0000028272458040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000028272395D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000282748EF3D0>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000282748EF3D0>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000282748EF3D0>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x00000282748EF3D0>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=970bd040f9904feeb364121ad1cca945 name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=970bd040f9904feeb364121ad1cca945 name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=970bd040f9904feeb364121ad1cca945 name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x00000282746DE0C0>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 33, in summarize_for_channel
+    return json.loads(resp.output_text)
+           │    │     │    └ <property object at 0x0000028274384BD0>
+           │    │     └ Response(id='resp_04616d6f9b6a561b0068ca5177a6988197b47cf4e8c72a2501', created_at=1758089592.0, error=None, incomplete_detail...
+           │    └ <function loads at 0x0000028272C2ADE0>
+           └ <module 'json' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\json\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           │                │      └ '```json\n{\n  "title_ru": "Экспорт природного газа и угля из России снижается и смещается в сторону Азии",\n  "summary_ru": ...
+           │                └ <function JSONDecoder.decode at 0x0000028272C2A700>
+           └ <json.decoder.JSONDecoder object at 0x0000028272C3D100>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               │    │          │      │  └ '```json\n{\n  "title_ru": "Экспорт природного газа и угля из России снижается и смещается в сторону Азии",\n  "summary_ru": ...
+               │    │          │      └ <built-in method match of re.Pattern object at 0x0000028272C26A80>
+               │    │          └ '```json\n{\n  "title_ru": "Экспорт природного газа и угля из России снижается и смещается в сторону Азии",\n  "summary_ru": ...
+               │    └ <function JSONDecoder.raw_decode at 0x0000028272C2A7A0>
+               └ <json.decoder.JSONDecoder object at 0x0000028272C3D100>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\json\decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+          │                                  └ '```json\n{\n  "title_ru": "Экспорт природного газа и угля из России снижается и смещается в сторону Азии",\n  "summary_ru": ...
+          └ <class 'json.decoder.JSONDecodeError'>
+
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+2025-09-17 09:17:11.064 | ERROR    | __main__:harvest_and_post:35 - Cycle ERROR: Responses.create() got an unexpected keyword argument 'response_format'
+Traceback (most recent call last):
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 46, in <module>
+    asyncio.run(main())
+    │       │   └ <function main at 0x0000021D8CF21580>
+    │       └ <function run at 0x0000021D8A957F60>
+    └ <module 'asyncio' from 'C:\\Users\\da_filatov\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\asyncio\\__init__.py'>
+
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 194, in run
+    return runner.run(main)
+           │      │   └ <coroutine object main at 0x0000021D8EB58BA0>
+           │      └ <function Runner.run at 0x0000021D8C6B8720>
+           └ <asyncio.runners.Runner object at 0x0000021D8A94BCE0>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<main() running at C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py:42> wait_for=<Futu...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x0000021D8C6B22A0>
+           │    └ <ProactorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x0000021D8A94BCE0>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 674, in run_until_complete
+    self.run_forever()
+    │    └ <function ProactorEventLoop.run_forever at 0x0000021D8C77E160>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\windows_events.py", line 322, in run_forever
+    super().run_forever()
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 641, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x0000021D8C6B8040>
+    └ <ProactorEventLoop running=True closed=False debug=False>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1986, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000021D8C5F5D00>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021D8EC07760>()>
+  File "C:\Users\da_filatov\AppData\Local\Programs\Python\Python312\Lib\asyncio\events.py", line 88, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021D8EC07760>()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021D8EC07760>()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle <_asyncio.TaskStepMethWrapper object at 0x0000021D8EC07760>()>
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\.venv\Lib\site-packages\apscheduler\executors\base.py", line 181, in run_coroutine_job
+    retval = await job.func(*job.args, **job.kwargs)
+                   │   │     │   │       │   └ <member 'kwargs' of 'Job' objects>
+                   │   │     │   │       └ <Job (id=637e110ddc3549d29dcccb4fb7f0b821 name=harvest_and_post)>
+                   │   │     │   └ <member 'args' of 'Job' objects>
+                   │   │     └ <Job (id=637e110ddc3549d29dcccb4fb7f0b821 name=harvest_and_post)>
+                   │   └ <member 'func' of 'Job' objects>
+                   └ <Job (id=637e110ddc3549d29dcccb4fb7f0b821 name=harvest_and_post)>
+
+> File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\main.py", line 28, in harvest_and_post
+    js = summarize_for_channel(e.get("title",""), text)
+         │                     │ │                └ 'In-brief analysis\n\nData source: U.S. Energy Information Administration analysis based on International Energy Agency, Glob...
+         │                     │ └ <method 'get' of 'dict' objects>
+         │                     └ {'title': "Russia's natural gas and coal exports have been decreasing and shifting toward Asia", 'summary': "Since Russia's f...
+         └ <function summarize_for_channel at 0x0000021D8E13EB60>
+
+  File "C:\Users\da_filatov\Documents\Зеро\tek_newsbot\llm_client.py", line 37, in summarize_for_channel
+    resp = client.responses.create(
+           │      │         └ <function Responses.create at 0x0000021D9045FD80>
+           │      └ <openai.resources.responses.responses.Responses object at 0x0000021D8E4D1100>
+           └ <openai.OpenAI object at 0x0000021D8EB0A930>
+
+TypeError: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:18:51.655 | INFO     | __main__:main:105 - OpenAI key prefix: sk-proj-xH  project: proj_uR1OuwkVpxKcKaylcF3KgJkf
+2025-09-17 09:18:53.277 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66044: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:18:56.377 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66025: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:18:59.384 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66005: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:19:02.363 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65885: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:19:05.416 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65884: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:19:07.879 | INFO     | __main__:harvest_and_post:94 - Cycle OK: posted 5 / 5 at 2025-09-17 09:19:07.879333
+2025-09-17 09:21:28.575 | INFO     | __main__:main:116 - Остановка приложения (CancelledError).
+2025-09-17 09:34:02.393 | INFO     | __main__:main:105 - OpenAI key prefix: sk-proj-xH  project: proj_uR1OuwkVpxKcKaylcF3KgJkf
+2025-09-17 09:34:10.605 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66104: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:34:13.634 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66084: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:34:16.751 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66064: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:34:19.817 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66045: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:34:22.873 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66024: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:34:25.340 | INFO     | __main__:harvest_and_post:94 - Cycle OK: posted 5 / 5 at 2025-09-17 09:34:25.340758
+2025-09-17 09:41:21.566 | INFO     | __main__:main:116 - Остановка приложения (CancelledError).
+2025-09-17 09:43:45.126 | INFO     | __main__:main:105 - OpenAI key prefix: sk-proj-xH  project: proj_uR1OuwkVpxKcKaylcF3KgJkf
+2025-09-17 09:43:47.473 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=66004: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:43:50.515 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65984: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:43:53.530 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65965: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:43:56.583 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65964: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:43:59.627 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65944: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:44:02.037 | INFO     | __main__:harvest_and_post:94 - Cycle OK: posted 5 / 5 at 2025-09-17 09:44:02.037924
+2025-09-17 09:44:40.682 | INFO     | __main__:main:116 - Остановка приложения (CancelledError).
+2025-09-17 09:45:30.992 | INFO     | __main__:main:105 - OpenAI key prefix: sk-proj-xH  project: proj_uR1OuwkVpxKcKaylcF3KgJkf
+2025-09-17 09:45:33.481 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65925: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:45:36.701 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65924: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:45:39.584 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65904: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:45:42.742 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65864: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:45:45.888 | WARNING  | __main__:harvest_and_post:73 - LLM summarize error on https://www.eia.gov/todayinenergy/detail.php?id=65845: Responses.create() got an unexpected keyword argument 'response_format'
+2025-09-17 09:45:48.357 | INFO     | __main__:harvest_and_post:94 - Cycle OK: posted 5 / 5 at 2025-09-17 09:45:48.357970
+2025-09-17 09:47:28.981 | INFO     | __main__:main:116 - Остановка приложения (CancelledError).
+2025-09-17 10:42:29.110 | INFO     | __main__:main:105 - OpenAI key prefix: sk-proj-xH  project: proj_uR1OuwkVpxKcKaylcF3KgJkf
+2025-09-17 10:42:30.760 | INFO     | __main__:harvest_and_post:44 - Новых материалов нет.
+2025-09-17 10:42:48.336 | INFO     | __main__:main:116 - Остановка приложения (CancelledError).
